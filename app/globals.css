@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────────
+   Base layer — global resets & dark premium foundation
+   ─────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 5 6 10; /* ink */
+    --foreground: 245 247 255;
+    --ring: 59 108 255; /* royal-500 */
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem; /* offset for the fixed navbar on anchor jumps */
+  }
+
+  body {
+    @apply bg-ink text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-royal-500/80 ring-offset-2 ring-offset-ink;
+  }
+
+  ::selection {
+    @apply bg-royal-500/30 text-white;
+  }
+
+  /* Balanced, tighter headings */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight text-balance;
+  }
+
+  /* Slim, themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Component utilities — reusable surfaces & effects
+   ─────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Glassmorphism surfaces */
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-navy-800/60 backdrop-blur-2xl;
+  }
+
+  /* Gradient text used for emphasis */
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-royal-100 to-accent-400 bg-clip-text text-transparent;
+  }
+  .text-gradient-royal {
+    @apply bg-gradient-to-r from-royal-300 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Hairline top-border highlight used on cards & the nav */
+  .edge-highlight {
+    @apply relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent;
+  }
+
+  /* Section vertical rhythm */
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Utilities
+   ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Fades the far edges of horizontally scrolling / marquee content */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Accessibility — honour reduced-motion preference globally
+   ─────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

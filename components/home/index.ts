@@ -1,0 +1,9 @@
+export { Hero } from "./Hero";
+export { TrustBar } from "./TrustBar";
+export { StatsSection } from "./StatsSection";
+export { ServicesPreview } from "./ServicesPreview";
+export { WhyChooseUs } from "./WhyChooseUs";
+export { ProcessSection } from "./ProcessSection";
+export { GstToolsPreview } from "./GstToolsPreview";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { FaqPreview } from "./FaqPreview";
